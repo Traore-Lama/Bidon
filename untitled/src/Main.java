@@ -17,10 +17,14 @@ public class Main {
                 System.out.println("6 : Rectangles d'etoile");
                 System.out.println("7 : Table de Multiplication");
                 System.out.println("8 : Jeu de la Fourchette");
+                System.out.println("9 : Bonjour utilisateur");
+                System.out.println("10 : Calcul de la somme");
+                System.out.println("11 : Conversion Celsius → Fahrenheit");
+                System.out.println("12 : Majeur ou mineur");
                 System.out.println("0 : Aurevoir!! ");
-                System.out.println("Faite votre Choix ");
+                System.out.print("Faite votre Choix : ");
                 choix = bg.nextInt();
-            } while (choix < 0 || choix > 8);
+            } while (choix < 0 || choix > 12);
 
             switch (choix) {
                 case 1:
@@ -182,6 +186,59 @@ public class Main {
                     }
                     if (!trouve) {
                         System.out.println("Perdu, il fallait trouver le nombre " + nombreMystere);
+                    }
+                    break;
+
+                case 9:
+                    String prenom;
+                    System.out.println("Ecrivez votre prenom SVP ");
+                    bg.nextLine();
+                    prenom = bg.nextLine();
+                    System.out.println("Bonjour " + prenom + " !");
+                    break;
+
+                    case 10:
+                        int nb;
+                        int nb2;
+                        int resultat;
+                        do {
+                            System.out.println("Ecrivez un 1er nombre SVP ");
+                            nb = bg.nextInt();
+                        }while (nb < 0);
+
+                        do {
+                            System.out.println("Ecrivez un 2eme nombre SVP ");
+                            nb2 = bg.nextInt();
+                        }while (nb2 < 0);
+
+                        resultat = nb + nb2;
+                        System.out.println("Leur Somme est : " + resultat);
+                        break;
+
+                case 11:
+                    int celsius;
+                    int fahrenheit;
+                    do {
+                        System.out.println("Ecrivez une temperature Celsius SVP ");
+                        celsius = bg.nextInt();
+                    }while (celsius < 0);
+
+                    fahrenheit = celsius * 9/5 + 32;
+                    System.out.println("Voici votre temperature Celius en Fahrenheit : " + fahrenheit);
+                    break;
+
+                case 12:
+                    int age;
+                    do {
+                        System.out.println("Ecrivez votre Age SVP ");
+                        age = bg.nextInt();
+                    }while (age < 0);
+                    if (age >= 18)
+                    {
+                        System.out.println("Vous etes Majeur");
+                    }else
+                    {
+                        System.out.println("Vous etes Mineur");
                     }
                     break;
             }
